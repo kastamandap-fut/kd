@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishan Dhakal — Wild. Free. Exploring the World.</title>
+<meta name="description" content="Kishan Dhakal is a traveler, explorer, and adventure lover — hiking and trekking across mountains, trails, and cultures around the globe.">
+<meta name="keywords" content="traveler, trekking, hiking adventures, world explorer, Kishan Dhakal, mountain hiking, Nepal trekking">
+<meta property="og:title" content="Kishan Dhakal — Wild. Free. Exploring the World.">
+<meta property="og:description" content="Join Kishan Dhakal on adventures across mountains, trails, and cultures around the globe.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Raleway:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --forest-light: #2d5a3d;
+    --forest-mid: #3d7a52;
+    --sky: #4a8fa8;
+    --sky-light: #7ab8cc;
+    --earth: #8b6343;
+    --earth-light: #c49a6c;
+    --sand: #e8d5b0;
+    --cream: #f7f0e3;
+    --dark: #0d1f16;
+    --gold: #d4a953;
+    --white: #ffffff;
+    --text-dark: #1a2a1f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.08s ease;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 1.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(13, 31, 22, 0.92);
+    backdrop-filter: blur(16px);
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(212, 169, 83, 0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); font-weight: 400; font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 2px; background: var(--cream); transition: all 0.3s; }
+
+  /* HERO */
+  #home {
+    height: 100vh; width: 100%;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(13,31,22,0.3) 0%, rgba(13,31,22,0.1) 40%, rgba(13,31,22,0.7) 100%),
+      url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=90') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 900px;
+    padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: rgba(247,240,227,0.85);
+    max-width: 550px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.9rem 2.2rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: var(--earth-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 0.88rem 2.2rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(247,240,227,0.5);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(247,240,227,0.6);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 1.2s forwards; opacity: 0;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  /* SECTIONS SHARED */
+  section { position: relative; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* INTRO STRIP */
+  .intro-strip {
+    background: var(--forest);
+    padding: 2rem 3rem;
+    display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+  }
+  .strip-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--sand);
+  }
+  .strip-icon { font-size: 1.2rem; }
+
+  /* ABOUT SECTION */
+  #about {
+    padding: 8rem 0;
+    background: var(--dark);
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; padding-top: 120%;
+    position: relative; overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute; inset: -2px;
+    border: 1px solid var(--gold);
+    opacity: 0.3;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .about-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=85') center/cover;
+    transform: scale(1.05);
+    transition: transform 0.6s ease;
+  }
+  .about-img-wrap:hover .about-img { transform: scale(1); }
+  .about-accent {
+    position: absolute;
+    bottom: -2rem; right: -2rem;
+    width: 140px; height: 140px;
+    background: var(--forest);
+    border: 1px solid rgba(212,169,83,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    padding: 1rem;
+    z-index: 3;
+  }
+  .about-accent-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--gold); line-height: 1;
+  }
+  .about-accent-text {
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sand);
+    margin-top: 0.3rem;
+  }
+  .about-text .section-title { margin-bottom: 1.8rem; }
+  .about-text p {
+    color: rgba(232,213,176,0.8);
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+    font-size: 0.98rem;
+    font-weight: 400;
+  }
+  .about-quote {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(212,169,83,0.06);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,169,83,0.4);
+    padding: 0.4rem 0.9rem;
+    background: rgba(212,169,83,0.06);
+    transition: all 0.3s;
+  }
+  .tag:hover { background: var(--gold); color: var(--dark); }
+
+  /* FEATURED ADVENTURES */
+  #adventures {
+    padding: 8rem 0;
+    background: linear-gradient(to bottom, var(--dark), var(--forest) 50%, var(--dark));
+  }
+  .section-header {
+    text-align: center; max-width: 600px;
+    margin: 0 auto 5rem; padding: 0 2rem;
+  }
+  .adventures-grid {
+    max-width: 1300px; margin: 0 auto;
+    padding: 0 2rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  }
+  .adv-card {
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .adv-card:first-child { grid-row: span 2; }
+  .adv-img {
+    width: 100%; height: 100%;
+    min-height: 280px;
+    background-size: cover !important;
+    background-position: center !important;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .adv-card:first-child .adv-img { min-height: 560px; }
+  .adv-card:hover .adv-img { transform: scale(1.07); }
+  .adv-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,31,22,0.9) 0%, transparent 60%);
+    transition: background 0.4s;
+  }
+  .adv-card:hover .adv-overlay {
+    background: linear-gradient(to top, rgba(13,31,22,0.95) 0%, rgba(13,31,22,0.2) 80%);
+  }
+  .adv-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.8rem;
+  }
+  .adv-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem; display: block;
+  }
+  .adv-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--white); line-height: 1.2;
+  }
+  .adv-card:first-child .adv-title { font-size: 2rem; }
+  .adv-desc {
+    font-size: 0.85rem; color: rgba(232,213,176,0.75);
+    margin-top: 0.5rem; line-height: 1.6;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .adv-card:hover .adv-desc { max-height: 100px; }
+
+  /* HIKING SECTION */
+  #hiking {
+    padding: 8rem 0;
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .hiking-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw; font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap; pointer-events: none;
+    user-select: none;
+  }
+  .hiking-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 3rem;
+    position: relative; z-index: 2;
+  }
+  .hiking-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .hike-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2.5rem 1.8rem;
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .hike-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .hike-card:hover { background: rgba(212,169,83,0.06); transform: translateY(-6px); }
+  .hike-card:hover::before { transform: scaleX(1); }
+  .hike-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+  .hike-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.8rem;
+  }
+  .hike-desc {
+    font-size: 0.88rem; color: rgba(232,213,176,0.65);
+    line-height: 1.7;
+  }
+  .hiking-cta {
+    margin-top: 5rem;
+    background: url('https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=1600&q=85') center/cover;
+    position: relative; overflow: hidden;
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+  .hiking-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(13,31,22,0.75);
+  }
+  .hiking-cta-inner { position: relative; z-index: 2; }
+  .hiking-cta .section-title { margin-bottom: 1rem; }
+  .hiking-cta p {
+    color: rgba(232,213,176,0.8);
+    max-width: 500px; margin: 0 auto 2.5rem;
+    line-height: 1.7; font-size: 1rem;
+  }
+
+  /* GALLERY */
+  #gallery {
+    padding: 8rem 0;
+    background: var(--forest);
+  }
+  .gallery-grid {
+    max-width: 1400px; margin: 3rem auto 0;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 200px;
+    gap: 6px;
+  }
+  .gal-item {
+    overflow: hidden; position: relative; cursor: pointer;
+  }
+  .gal-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+  .gal-item:nth-child(2) { grid-column: span 4; grid-row: span 1; }
+  .gal-item:nth-child(3) { grid-column: span 3; grid-row: span 1; }
+  .gal-item:nth-child(4) { grid-column: span 4; grid-row: span 2; }
+  .gal-item:nth-child(5) { grid-column: span 3; grid-row: span 1; }
+  .gal-item:nth-child(6) { grid-column: span 4; grid-row: span 1; }
+  .gal-item:nth-child(7) { grid-column: span 3; grid-row: span 2; }
+  .gal-item:nth-child(8) { grid-column: span 5; grid-row: span 1; }
+  .gal-item:nth-child(9) { grid-column: span 4; grid-row: span 1; }
+
+  .gal-img {
+    width: 100%; height: 100%;
+    background-size: cover !important;
+    background-position: center !important;
+    transition: transform 0.5s ease;
+  }
+  .gal-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(13,31,22,0.4);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .gal-item:hover .gal-img { transform: scale(1.1); }
+  .gal-item:hover::after { opacity: 1; }
+  .gal-hover-icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2; opacity: 0; transition: opacity 0.4s;
+    font-size: 1.8rem;
+  }
+  .gal-item:hover .gal-hover-icon { opacity: 1; }
+
+  /* TRAVEL MAP SECTION */
+  #map-section {
+    padding: 8rem 0;
+    background: var(--dark);
+  }
+  .map-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+  }
+  .map-wrap {
+    margin-top: 3rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(212,169,83,0.2);
+  }
+  .world-map {
+    width: 100%;
+    background: #0d2a1e;
+    padding: 2rem;
+    position: relative;
+  }
+  .map-svg { width: 100%; height: auto; display: block; }
+  .map-pins { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+  .map-legend {
+    padding: 1.5rem 2rem;
+    background: rgba(26,58,42,0.5);
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(212,169,83,0.1);
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--sand);
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .pin {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 3px rgba(212,169,83,0.3);
+    animation: pinPulse 2.5s ease-in-out infinite;
+    cursor: pointer;
+    pointer-events: all;
+  }
+  .pin::after {
+    content: attr(data-label);
+    position: absolute; bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--forest);
+    color: var(--cream);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    padding: 3px 7px;
+    white-space: nowrap;
+    opacity: 0; transition: opacity 0.3s;
+    border: 1px solid rgba(212,169,83,0.4);
+  }
+  .pin:hover::after { opacity: 1; }
+  @keyframes pinPulse {
+    0%,100% { box-shadow: 0 0 0 3px rgba(212,169,83,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(212,169,83,0.1); }
+  }
+
+  /* PHILOSOPHY */
+  #philosophy {
+    padding: 8rem 3rem;
+    background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85') center/cover fixed;
+    position: relative; text-align: center;
+  }
+  #philosophy::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(13,31,22,0.82);
+  }
+  .phil-inner { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+  .phil-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+  }
+  .phil-quote span { color: var(--gold); }
+  .phil-attr {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--sand);
+  }
+  .phil-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 5rem;
+    text-align: left;
+  }
+  .phil-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s;
+  }
+  .phil-card:hover { background: rgba(212,169,83,0.08); border-color: rgba(212,169,83,0.3); }
+  .phil-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(212,169,83,0.2);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .phil-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.7rem;
+  }
+  .phil-card p { font-size: 0.88rem; color: rgba(232,213,176,0.65); line-height: 1.7; }
+
+  /* CONTACT */
+  #contact {
+    padding: 8rem 0;
+    background: var(--forest);
+  }
+  .contact-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 3rem;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start;
+  }
+  .contact-left .section-title { margin-bottom: 1.5rem; }
+  .contact-left p {
+    color: rgba(232,213,176,0.7);
+    line-height: 1.8; margin-bottom: 2.5rem;
+    font-size: 0.98rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+  .contact-info-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.88rem; color: var(--sand);
+  }
+  .ci-icon {
+    width: 38px; height: 38px;
+    background: rgba(212,169,83,0.12);
+    border: 1px solid rgba(212,169,83,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .social-row { display: flex; gap: 1rem; }
+  .social-btn {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; text-decoration: none;
+    color: var(--cream); transition: all 0.3s;
+  }
+  .social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); transform: translateY(-3px); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .form-input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.9rem 1.2rem;
+    color: var(--cream);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.93rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+  .form-input::placeholder { color: rgba(232,213,176,0.35); }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input.textarea { height: 140px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900;
+    color: var(--gold);
+  }
+  .footer-logo span { color: var(--cream); font-weight: 400; font-style: italic; }
+  .footer-copy {
+    font-size: 0.75rem; color: rgba(232,213,176,0.4);
+    font-family: 'Space Mono', monospace; letter-spacing: 0.05em;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.72rem; color: rgba(232,213,176,0.5);
+    text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* MOBILE NAV */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,31,22,0.98);
+    z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; font-style: italic;
+    color: var(--cream); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .close-menu {
+    position: absolute; top: 2rem; right: 2rem;
+    background: none; border: none; color: var(--cream);
+    font-size: 1.8rem; cursor: pointer;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .about-inner { grid-template-columns: 1fr; gap: 4rem; }
+    .adventures-grid { grid-template-columns: 1fr 1fr; }
+    .adv-card:first-child { grid-row: span 1; }
+    .adv-card:first-child .adv-img { min-height: 280px; }
+    .adv-card:first-child .adv-title { font-size: 1.5rem; }
+    .hiking-grid { grid-template-columns: repeat(2, 1fr); }
+    .phil-cards { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.9rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-inner { padding: 0 1.5rem; }
+    .adventures-grid { grid-template-columns: 1fr; padding: 0 1.5rem; }
+    .hiking-grid { grid-template-columns: 1fr; padding: 0; }
+    .hiking-inner { padding: 0 1.5rem; }
+    .gallery-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 150px; padding: 0 1rem; }
+    .gal-item:nth-child(1) { grid-column: span 6; grid-row: span 1; }
+    .gal-item:nth-child(2) { grid-column: span 3; }
+    .gal-item:nth-child(3) { grid-column: span 3; }
+    .gal-item:nth-child(4) { grid-column: span 4; }
+    .gal-item:nth-child(5) { grid-column: span 2; }
+    .gal-item:nth-child(6) { grid-column: span 6; }
+    .gal-item:nth-child(7) { grid-column: span 3; }
+    .gal-item:nth-child(8) { grid-column: span 3; }
+    .gal-item:nth-child(9) { grid-column: span 6; }
+    .phil-cards { grid-template-columns: 1fr; margin-top: 3rem; }
+    .contact-inner { padding: 0 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .intro-strip { gap: 2rem; padding: 1.5rem; }
+    #philosophy { padding: 5rem 1.5rem; background-attachment: scroll; }
+  }
+  @media (max-width: 480px) {
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-outline { width: 220px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">KD<span>hakal</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#adventures">Adventures</a></li>
+    <li><a href="#hiking">Hiking</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="toggleMenu()">✕</button>
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#adventures" onclick="toggleMenu()">Adventures</a>
+  <a href="#hiking" onclick="toggleMenu()">Hiking</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Traveler &amp; Explorer ✦</div>
+    <h1 class="hero-title">Wild. Free.<em>Exploring the World.</em></h1>
+    <p class="hero-sub">Join Kishan Dhakal on adventures across mountains, trails, and cultures around the globe.</p>
+    <div class="hero-btns">
+      <a href="#adventures" class="btn-primary">Explore Adventures</a>
+      <a href="#contact" class="btn-outline">Contact Kishan</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="intro-strip">
+  <div class="strip-item"><span class="strip-icon">🏔️</span> Mountain Trekker</div>
+  <div class="strip-item"><span class="strip-icon">🌍</span> World Explorer</div>
+  <div class="strip-item"><span class="strip-icon">🥾</span> Hiking Enthusiast</div>
+  <div class="strip-item"><span class="strip-icon">📷</span> Adventure Photographer</div>
+  <div class="strip-item"><span class="strip-icon">🏕️</span> Wild Camper</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-frame">
+        <div class="about-img"></div>
+      </div>
+      <div class="about-accent">
+        <div class="about-accent-num">∞</div>
+        <div class="about-accent-text">Adventures Ahead</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-label">// About Kishan</span>
+      <h2 class="section-title">Born to <em>Roam,</em> Built to Explore</h2>
+      <p>Kishan Dhakal is more than a traveler — he's a seeker of summits, a wanderer of wild trails, and a collector of horizons. With boots on the ground and eyes on the peaks, Kishan has spent his life answering the call of the mountains and the open road.</p>
+      <p>His free-spirited nature drives him beyond borders and comfort zones, deep into the heart of cultures, landscapes, and untouched wilderness. For Kishan, travel isn't tourism — it's transformation.</p>
+      <p>Whether scaling Himalayan passes, navigating jungle trails, or backpacking through ancient cities, Kishan brings an infectious enthusiasm to every adventure. He is available to hike and explore anywhere in the world — and he's always ready for the next summit.</p>
+      <blockquote class="about-quote">"The mountains are calling, and I must go. Every trail has a story, every summit a different sky."</blockquote>
+      <div class="about-tags">
+        <span class="tag">Hiker</span>
+        <span class="tag">Trekker</span>
+        <span class="tag">Photographer</span>
+        <span class="tag">Explorer</span>
+        <span class="tag">Backpacker</span>
+        <span class="tag">Mountaineer</span>
+        <span class="tag">Culture Traveler</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVENTURES -->
+<section id="adventures">
+  <div class="section-header reveal">
+    <span class="section-label">// Featured Journeys</span>
+    <h2 class="section-title">Adventures <em>Across</em> the World</h2>
+  </div>
+  <div class="adventures-grid">
+    <div class="adv-card reveal">
+      <div class="adv-img" style="background: url('https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=900&q=85') center/cover;"></div>
+      <div class="adv-overlay"></div>
+      <div class="adv-info">
+        <span class="adv-tag">🏔️ Nepal Himalayas</span>
+        <div class="adv-title">Everest Base Camp Trek</div>
+        <p class="adv-desc">The ultimate Himalayan pilgrimage — navigating ancient Sherpa trails to the foot of the world's highest peak through cloud forests and glacial valleys.</p>
+      </div>
+    </div>
+    <div class="adv-card reveal">
+      <div class="adv-img" style="background: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=85') center/cover;"></div>
+      <div class="adv-overlay"></div>
+      <div class="adv-info">
+        <span class="adv-tag">🌲 Alpine Trails</span>
+        <div class="adv-title">Swiss Alps Traverse</div>
+        <p class="adv-desc">Through glaciers, meadows, and mountain huts across the roof of Europe.</p>
+      </div>
+    </div>
+    <div class="adv-card reveal">
+      <div class="adv-img" style="background: url('https://images.unsplash.com/photo-1682686580849-3e7f67df4015?w=800&q=85') center/cover;"></div>
+      <div class="adv-overlay"></div>
+      <div class="adv-info">
+        <span class="adv-tag">🌊 Coastal Cliffs</span>
+        <div class="adv-title">Patagonia Edge</div>
+        <p class="adv-desc">Wild Patagonian winds, granite towers, and the end of the world.</p>
+      </div>
+    </div>
+    <div class="adv-card reveal">
+      <div class="adv-img" style="background: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=85') center/cover;"></div>
+      <div class="adv-overlay"></div>
+      <div class="adv-info">
+        <span class="adv-tag">🌿 Cultural Trek</span>
+        <div class="adv-title">Annapurna Circuit</div>
+        <p class="adv-desc">Ancient villages and sacred passes through Nepal's crown jewel circuit.</p>
+      </div>
+    </div>
+    <div class="adv-card reveal">
+      <div class="adv-img" style="background: url('https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?w=800&q=85') center/cover;"></div>
+      <div class="adv-overlay"></div>
+      <div class="adv-info">
+        <span class="adv-tag">🏜️ Desert Nomad</span>
+        <div class="adv-title">Sahara Crossing</div>
+        <p class="adv-desc">Dunes, stars, and silence in the world's greatest desert wilderness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="phil-inner">
+    <div class="phil-quote reveal">"Not all those who <span>wander are lost</span> — some are exactly where they need to be."</div>
+    <div class="phil-attr reveal">— The Wanderer's Creed | Kishan Dhakal</div>
+    <div class="phil-cards">
+      <div class="phil-card reveal">
+        <div class="phil-card-num">01</div>
+        <div class="phil-card-title">Go Beyond the Map</div>
+        <p>The best adventures are found off the marked trail, in the places no guidebook describes — where instinct leads and wonder follows.</p>
+      </div>
+      <div class="phil-card reveal">
+        <div class="phil-card-num">02</div>
+        <div class="phil-card-title">Embrace the Wild</div>
+        <p>Nature doesn't offer comfort — it offers something better: perspective. Every mountain teaches humility; every storm teaches resilience.</p>
+      </div>
+      <div class="phil-card reveal">
+        <div class="phil-card-num">03</div>
+        <div class="phil-card-title">Travel With Purpose</div>
+        <p>True exploration is about connection — with cultures, with landscapes, and with the deeper parts of yourself that emerge only in the wild.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIKING -->
+<section id="hiking">
+  <div class="hiking-bg-text">HIKE</div>
+  <div class="hiking-inner">
+    <div class="section-header reveal" style="text-align:left; max-width:600px; margin:0 0 0 0;">
+      <span class="section-label">// Trails &amp; Summits</span>
+      <h2 class="section-title">Hiking &amp; <em>Trekking</em> Passion</h2>
+    </div>
+    <div class="hiking-grid">
+      <div class="hike-card reveal">
+        <span class="hike-icon">🏔️</span>
+        <div class="hike-title">High Altitude Trekking</div>
+        <p class="hike-desc">From Himalayan passes above 5,000m to Andean ridgelines, Kishan thrives where the air is thin and the views are infinite.</p>
+      </div>
+      <div class="hike-card reveal">
+        <span class="hike-icon">🥾</span>
+        <div class="hike-title">Multi-Day Expeditions</div>
+        <p class="hike-desc">Long-distance trails spanning weeks, with full backpacking kit — wilderness navigation, river crossings, and wild camping in remote zones.</p>
+      </div>
+      <div class="hike-card reveal">
+        <span class="hike-icon">🏕️</span>
+        <div class="hike-title">Wilderness Camping</div>
+        <p class="hike-desc">Sleeping under billion stars in alpine meadows, canyon floors, and forest clearings — the world as your bedroom.</p>
+      </div>
+      <div class="hike-card reveal">
+        <span class="hike-icon">🧭</span>
+        <div class="hike-title">Off-Trail Exploration</div>
+        <p class="hike-desc">When the trail ends, the real adventure begins. Kishan specializes in unmarked routes and terrain that rewards the truly curious.</p>
+      </div>
+    </div>
+    <div class="hiking-cta reveal">
+      <div class="hiking-cta-inner">
+        <h2 class="section-title" style="color: var(--white);">Ready to Hike <em>Anywhere</em> on Earth?</h2>
+        <p>Kishan is always prepared to lace up and head out — any mountain, any continent, any season. Let's plan your next adventure together.</p>
+        <a href="#contact" class="btn-primary">Plan a Trek</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal" style="padding: 0 2rem;">
+    <span class="section-label">// Visual Stories</span>
+    <h2 class="section-title">Moments From <em>the Wild</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85');"></div>
+      <div class="gal-hover-icon">🏔️</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=85');"></div>
+      <div class="gal-hover-icon">🌿</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=85');"></div>
+      <div class="gal-hover-icon">⛰️</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=800&q=85');"></div>
+      <div class="gal-hover-icon">🥾</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1587547131991-e8e5f6ade764?w=800&q=85');"></div>
+      <div class="gal-hover-icon">🌅</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1516132006923-6cf348e5dee2?w=800&q=85');"></div>
+      <div class="gal-hover-icon">🏕️</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=800&q=85');"></div>
+      <div class="gal-hover-icon">🌄</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=800&q=85');"></div>
+      <div class="gal-hover-icon">📷</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=85');"></div>
+      <div class="gal-hover-icon">🌍</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map-section">
+  <div class="map-inner">
+    <div class="section-header reveal" style="text-align:left; margin:0 0 0 0;">
+      <span class="section-label">// World Adventures</span>
+      <h2 class="section-title">Trails <em>Across</em> the Globe</h2>
+    </div>
+    <div class="map-wrap reveal">
+      <div class="world-map">
+        <svg class="map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Simplified world map paths -->
+          <g fill="#1a3a2a" stroke="#2d5a3d" stroke-width="1">
+            <!-- North America -->
+            <path d="M 120 80 L 240 70 L 270 90 L 290 130 L 260 160 L 220 190 L 200 220 L 170 230 L 150 200 L 130 170 L 110 130 Z"/>
+            <!-- Central America -->
+            <path d="M 190 220 L 220 230 L 210 260 L 200 275 L 185 265 L 182 245 Z"/>
+            <!-- South America -->
+            <path d="M 210 275 L 280 270 L 310 310 L 320 360 L 290 410 L 250 430 L 220 400 L 195 360 L 195 310 L 210 285 Z"/>
+            <!-- Europe -->
+            <path d="M 440 60 L 500 55 L 530 70 L 540 95 L 520 110 L 495 120 L 470 115 L 445 100 L 435 80 Z"/>
+            <!-- Africa -->
+            <path d="M 440 130 L 530 120 L 555 150 L 560 200 L 555 260 L 540 320 L 510 370 L 480 380 L 455 360 L 435 300 L 425 240 L 428 180 L 440 145 Z"/>
+            <!-- Asia (large) -->
+            <path d="M 540 50 L 720 40 L 800 60 L 840 90 L 850 130 L 820 160 L 780 170 L 740 155 L 680 170 L 640 160 L 590 175 L 560 160 L 540 140 L 535 110 L 538 75 Z"/>
+            <!-- India -->
+            <path d="M 640 175 L 680 170 L 695 200 L 690 240 L 665 260 L 645 250 L 630 220 L 628 190 Z"/>
+            <!-- Southeast Asia -->
+            <path d="M 730 160 L 780 165 L 800 190 L 790 220 L 760 225 L 740 205 L 728 182 Z"/>
+            <!-- Australia -->
+            <path d="M 760 290 L 860 280 L 890 310 L 880 360 L 840 390 L 790 385 L 760 360 L 750 320 Z"/>
+            <!-- Japan -->
+            <path d="M 830 100 L 850 95 L 855 110 L 845 125 L 832 120 Z"/>
+            <!-- UK -->
+            <path d="M 430 70 L 442 68 L 443 82 L 435 85 L 428 78 Z"/>
+            <!-- Greenland -->
+            <path d="M 310 30 L 380 25 L 390 45 L 370 60 L 335 62 L 310 50 Z"/>
+            <!-- Madagascar -->
+            <path d="M 565 295 L 575 285 L 580 315 L 570 325 L 560 310 Z"/>
+          </g>
+          <!-- Ocean grid lines -->
+          <g stroke="#1a3a2a" stroke-width="0.5" opacity="0.3">
+            <line x1="0" y1="100" x2="1000" y2="100"/>
+            <line x1="0" y1="200" x2="1000" y2="200"/>
+            <line x1="0" y1="300" x2="1000" y2="300"/>
+            <line x1="0" y1="400" x2="1000" y2="400"/>
+            <line x1="100" y1="0" x2="100" y2="500"/>
+            <line x1="200" y1="0" x2="200" y2="500"/>
+            <line x1="300" y1="0" x2="300" y2="500"/>
+            <line x1="400" y1="0" x2="400" y2="500"/>
+            <line x1="500" y1="0" x2="500" y2="500"/>
+            <line x1="600" y1="0" x2="600" y2="500"/>
+            <line x1="700" y1="0" x2="700" y2="500"/>
+            <line x1="800" y1="0" x2="800" y2="500"/>
+            <line x1="900" y1="0" x2="900" y2="500"/>
+          </g>
+          <!-- Equator line -->
+          <line x1="0" y1="250" x2="1000" y2="250" stroke="var(--gold)" stroke-width="0.5" opacity="0.2"/>
+        </svg>
+        <!-- PIN MARKERS -->
+        <div class="map-pins">
+          <div class="pin" style="top:28%;left:68%" data-label="Nepal — Himalayan Treks"></div>
+          <div class="pin" style="top:20%;left:49%" data-label="Switzerland — Alpine Trails"></div>
+          <div class="pin" style="top:73%;left:23%" data-label="Patagonia — Torres del Paine"></div>
+          <div class="pin" style="top:16%;left:44%" data-label="Norway — Fjord Hikes"></div>
+          <div class="pin" style="top:51%;left:50%" data-label="Tanzania — Kilimanjaro"></div>
+          <div class="pin" style="top:33%;left:80%" data-label="Japan — Mountain Trails"></div>
+          <div class="pin" style="top:25%;left:85%" data-label="China — Tiger Leaping Gorge"></div>
+          <div class="pin" style="top:55%;left:80%" data-label="Australia — Blue Mountains"></div>
+          <div class="pin" style="top:42%;left:59%" data-label="India — Himachal Pradesh"></div>
+          <div class="pin" style="top:35%;left:43%" data-label="Morocco — Atlas Mountains"></div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot"></span>Adventure Destination</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--sky-light)"></span>10+ Countries Explored</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--forest-mid)"></span>Every Continent Ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <span class="section-label">// Let's Connect</span>
+      <h2 class="section-title">Let's Explore the World <em>Together</em></h2>
+      <p>Whether you're planning a Himalayan trek, a cross-continent journey, or a weekend escape into the wilderness — Kishan is your guide, companion, and adventure partner. Drop a message and let's make it happen.</p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="ci-icon">📍</div>
+          <span>Based in Nepal — Available Worldwide</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">✉️</div>
+          <span>kishan.dhakal@adventures.com</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">🌐</div>
+          <span>Available for hikes on every continent</span>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+        <a href="#" class="social-btn" title="Twitter">🐦</a>
+        <a href="#" class="social-btn" title="LinkedIn">💼</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" placeholder="John Explorer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="you@explore.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Adventure Type</label>
+          <input class="form-input" type="text" placeholder="e.g. Himalayan trek, Alpine hike, Custom expedition...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Me About Your Dream Adventure</label>
+          <textarea class="form-input textarea" placeholder="Where do you want to go? What kind of trail are you dreaming about? Any dates in mind?"></textarea>
+        </div>
+        <button class="btn-primary" onclick="handleSubmit()" style="align-self:flex-start;">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KD<span>hakal</span></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#adventures">Adventures</a>
+    <a href="#hiking">Hiking</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Kishan Dhakal — Wild. Free. Exploring the World.</div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX - 6 + 'px';
+    cursor.style.top = mouseY - 6 + 'px';
+  });
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX - 18 + 'px';
+    ring.style.top = ringY - 18 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .adv-card, .hike-card, .gal-item').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2)');
+    el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+  });
+
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.closest('.adventures-grid, .hiking-grid, .phil-cards, .gallery-grid')
+          ? Array.from(entry.target.parentNode.children).indexOf(entry.target) * 100
+          : 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FORM SUBMIT
+  function handleSubmit() {
+    const btn = event.target;
+    btn.textContent = 'Message Sent! ✓';
+    btn.style.background = 'var(--forest-mid)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // PARALLAX ON HERO
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroBg) heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.3}px)`;
+  });
+</script>
+</body>
+</html>
